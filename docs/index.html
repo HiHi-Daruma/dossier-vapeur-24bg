@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#2a1d12">
+<title>Dossier confidentiel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='18' y='8' width='28' height='34' rx='2' fill='%232a1d12'/%3E%3Crect x='18' y='34' width='28' height='5' fill='%237a2e2a'/%3E%3Cellipse cx='32' cy='44' rx='26' ry='7' fill='%232a1d12'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+<div class="paper">
+
+  <header class="masthead">
+    <svg class="hat" viewBox="0 0 64 48" aria-hidden="true">
+      <rect x="18" y="2" width="28" height="32" rx="2"/>
+      <rect class="band" x="18" y="25" width="28" height="5"/>
+      <ellipse cx="32" cy="37" rx="28" ry="7"/>
+    </svg>
+    <p class="kicker">Dossier confidentiel — Noël</p>
+    <h1>Affaire&nbsp;: Le Cadeau</h1>
+    <div class="rule"><span>⚙</span></div>
+  </header>
+
+  <!-- ÉCRAN 1 : ouverture du dossier -->
+  <section id="v-acces" class="view" hidden>
+    <p class="lead">Inspectrice <strong>Moumoure</strong>, une affaire des plus singulières vous attend.</p>
+    <p>Deux codes ont été scellés dans ce dossier par un mystérieux mécanisme à vapeur. Chacun ne se libérera que devant la bonne déduction.</p>
+    <form id="f-acces" class="card" autocomplete="off">
+      <label for="i-acces" class="label">Code d'accès du dossier</label>
+      <input id="i-acces" class="field code-field" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX" maxlength="12" required>
+      <button class="btn" type="submit">Ouvrir le dossier</button>
+      <p class="msg" id="m-acces" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- ÉCRAN 2 : sommaire -->
+  <section id="v-hub" class="view" hidden>
+    <p class="lead">Le dossier est ouvert, Inspectrice.</p>
+    <p>Deux énigmes, deux codes. Elles sont indépendantes&nbsp;: commencez par celle qui vous inspire.</p>
+    <button class="case-card" data-go="v-boites" id="c-boites">
+      <span class="num">I</span>
+      <span class="case-body"><span class="case-title">Les cinq boîtes</span></span>
+      <span class="seal" aria-hidden="true"></span>
+      <span class="state"></span>
+    </button>
+    <button class="case-card" data-go="v-picross" id="c-picross">
+      <span class="num">II</span>
+      <span class="case-body"><span class="case-title">Le portrait perforé</span></span>
+      <span class="seal" aria-hidden="true"></span>
+      <span class="state"></span>
+    </button>
+    <p class="note">Les deux codes se cumulent sur le compte Nintendo eShop<br>(Switch&nbsp;2 → Nintendo eShop → Utiliser un code).</p>
+    <button class="btn-link" id="b-reset" type="button">Réinitialiser le dossier</button>
+  </section>
+
+  <!-- ÉNIGME I : les cinq coffrets -->
+  <section id="v-boites" class="view" hidden>
+    <button class="back" data-go="v-hub" type="button">← Retour au dossier</button>
+    <h2><span class="num">I</span> Les cinq boîtes</h2>
+    <div class="reveal" id="r-boites" hidden></div>
+    <p>Sur l'étagère du professeur reposent cinq boîtes, alignées <em>de gauche à droite</em>. L'une d'elles renferme le cadeau. Chacune porte une inscription.</p>
+    <div class="shelf" aria-hidden="true">
+      <div class="box b-laiton"><i></i><span>Laiton</span></div>
+      <div class="box b-ebene"><i></i><span>Ébène</span></div>
+      <div class="box b-verre"><i></i><span>Verre</span></div>
+      <div class="box b-cuivre"><i></i><span>Cuivre</span></div>
+      <div class="box b-ivoire"><i></i><span>Ivoire</span></div>
+    </div>
+    <div class="rules card">
+      <p class="label">Règles de l'étagère</p>
+      <ul>
+        <li>Une boîte <strong>honnête</strong> dit vrai&nbsp;; une boîte <strong>menteuse</strong> dit faux.</li>
+        <li>Il y a au moins une boîte honnête et au moins une menteuse.</li>
+        <li>Une seule boîte contient le cadeau.</li>
+        <li>« Voisine » signifie immédiatement à gauche ou à droite sur l'étagère.</li>
+      </ul>
+    </div>
+    <p class="small center">Pour chaque boîte, dites si elle dit vrai ou ment, puis désignez celle qui contient le cadeau.</p>
+    <form id="f-boites" class="boxes"></form>
+    <p class="msg" id="m-boites" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ÉNIGME II : picross -->
+  <section id="v-picross" class="view" hidden>
+    <button class="back" data-go="v-hub" type="button">← Retour au dossier</button>
+    <h2><span class="num">II</span> Le portrait perforé</h2>
+    <div class="reveal" id="r-picross" hidden></div>
+    <p>Un portrait a été codé en chiffres. Les nombres indiquent, dans l'ordre, la longueur des suites de cases noires de chaque ligne et de chaque colonne, séparées par au moins une case blanche.</p>
+    <p>Noircissez la grille pour révéler le portrait, puis nommez ce qu'il représente.</p>
+    <div class="tools" role="radiogroup" aria-label="Outil">
+      <button type="button" class="tool on" data-tool="1" role="radio" aria-checked="true"><span class="sw fill"></span>Noircir</button>
+      <button type="button" class="tool" data-tool="2" role="radio" aria-checked="false"><span class="sw cross">✕</span>Marquer vide</button>
+    </div>
+    <div class="nono-wrap"><div class="nono" id="nono"></div></div>
+    <p class="small center">Astuce&nbsp;: faites glisser le doigt pour remplir plusieurs cases. Toucher une case déjà remplie l'efface.</p>
+    <button class="btn-link" id="b-clear" type="button">Effacer la grille</button>
+    <form id="f-picross" class="card" autocomplete="off">
+      <label for="i-picross" class="label">Que représente le portrait&nbsp;?</label>
+      <input id="i-picross" class="field" spellcheck="false" autocapitalize="none" autocorrect="off" placeholder="Un seul mot">
+      <button class="btn" type="submit">Proposer</button>
+      <p class="msg" id="m-picross" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <footer class="foot">Ce dossier s'autodétruira… non, en fait il restera là. Joyeux Noël.</footer>
+</div>
+
+<div class="busy" id="busy" hidden><div class="gear">⚙</div><p>Le mécanisme se met en marche…</p></div>
+
+<template id="t-reveal">
+  <p class="label">✓ Énigme résolue</p>
+  <p class="small">Code Nintendo eShop</p>
+  <p class="code" data-code></p>
+  <button class="btn" type="button" data-copy>Copier le code</button>
+  <p class="small copied" data-copied aria-live="polite"></p>
+  <p class="note">Switch&nbsp;2 → Nintendo eShop → Utiliser un code.<br>Les deux codes se cumulent sur le même compte.</p>
+</template>
+
+<script src="app.js?v=4"></script>
+</body>
+</html>

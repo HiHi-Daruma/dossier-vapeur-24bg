@@ -1,0 +1,11 @@
+# Secrets locaux : code d'accès, réponses, URL
+config.local.json
+# Feuille générée (contient le QR et le code d'accès)
+out/
+*.pdf
+# Environnement Python
+.venv/
+__pycache__/
+.DS_Store
+# Config locale de Claude Code
+.claude/

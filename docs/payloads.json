@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "kdf": {
+    "name": "PBKDF2",
+    "hash": "SHA-256",
+    "iterations": 600000
+  },
+  "acces": {
+    "salt": "V48DnuL3jxSLOlXBK5XDJA==",
+    "iv": "4smP16VyKtz2Eum6",
+    "ciphertext": "TbheArdxZMWB6WNzi6ijfHLGSFb8+zqilS+L9sio"
+  },
+  "enigmes": {
+    "boites": {
+      "salt": "Cj19cE+zzp2yJs5fAMUwjQ==",
+      "iv": "KLVSfxWhQWZ39htv",
+      "ciphertext": "PrM2zRZLog9ftPrKHPS939gjgvgL87noUL3zYcymW+uB9pM="
+    },
+    "picross": {
+      "salt": "+Hhe8YEudKy5Y95596H1qA==",
+      "iv": "F0/m2Mdk/KwFIbUd",
+      "ciphertext": "h5UEnml1fCfPgioaMznTC/INvyg+lAfaZV3h6EwS3kPXbww="
+    }
+  }
+}
